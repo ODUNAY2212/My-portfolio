@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adeleke Odunayo | Premium Full Stack Developer Portfolio</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Adeleke Odunayo is a passionate Full Stack Developer who builds modern, fast, responsive websites and web applications using HTML5, CSS3, JavaScript, Tailwind, and Node.js.">
+  <meta name="keywords" content="Adeleke Odunayo, Full Stack Developer, Web Designer, Portfolio, Tailwind CSS, JavaScript, Node.js, Django, Nigeria Web Developer">
+  <meta name="author" content="Adeleke Odunayo">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C3AED',
+            accent: '#A78BFA',
+            darkBg: '#080510',
+            lightBg: '#f9f8fc',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="selection:bg-primary selection:text-white transition-colors duration-500">
+
+  <!-- Background Grids & Blobs -->
+  <div class="bg-grid-overlay"></div>
+  <div class="bg-mouse-glow"></div>
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
+  <div class="glow-blob glow-blob-3"></div>
+
+  <!-- Preloader Loading Screen -->
+  <div id="preloader">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Loading Adeleke's space</p>
+  </div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="cursor-outline" id="cursor-outline"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="text-2xl font-bold font-sora tracking-wider flex items-center gap-2 text-white dark:text-white" id="nav-logo">
+        <span class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-base">A</span>
+        Adeleke
+      </a>
+      
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="#home" class="nav-link text-gray-400 hover:text-white py-2" id="link-home">Home</a>
+        <a href="#about" class="nav-link text-gray-400 hover:text-white py-2" id="link-about">About</a>
+        <a href="#skills" class="nav-link text-gray-400 hover:text-white py-2" id="link-skills">Skills</a>
+        <a href="#projects" class="nav-link text-gray-400 hover:text-white py-2" id="link-projects">Projects</a>
+        <a href="#services" class="nav-link text-gray-400 hover:text-white py-2" id="link-services">Services</a>
+        <a href="#contact" class="nav-link text-gray-400 hover:text-white py-2" id="link-contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 text-yellow-400 flex items-center justify-center hover:border-primary transition-all duration-300 shadow-md" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon text-lg" id="theme-icon"></i>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus:outline-none" aria-label="Open Mobile Menu">
+          <span class="w-6 h-0.5 bg-gray-300 transition-transform duration-300" id="hamburger-top"></span>
+          <span class="w-6 h-0.5 bg-gray-300 transition-opacity duration-300" id="hamburger-mid"></span>
+          <span class="w-6 h-0.5 bg-gray-300 transition-transform duration-300" id="hamburger-bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-black/90 backdrop-blur-lg flex flex-col justify-center items-center opacity-0 pointer-events-none transition-all duration-300">
+    <nav class="flex flex-col space-y-6 text-center text-xl font-semibold">
+      <a href="#home" class="mobile-nav-link text-gray-400 hover:text-white transition-colors" id="mob-link-home">Home</a>
+      <a href="#about" class="mobile-nav-link text-gray-400 hover:text-white transition-colors" id="mob-link-about">About</a>
+      <a href="#skills" class="mobile-nav-link text-gray-400 hover:text-white transition-colors" id="mob-link-skills">Skills</a>
+      <a href="#projects" class="mobile-nav-link text-gray-400 hover:text-white transition-colors" id="mob-link-projects">Projects</a>
+      <a href="#services" class="mobile-nav-link text-gray-400 hover:text-white transition-colors" id="mob-link-services">Services</a>
+      <a href="#contact" class="mobile-nav-link text-gray-400 hover:text-white transition-colors" id="mob-link-contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <main class="container mx-auto px-6 pt-28 md:pt-36">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="min-h-[80vh] flex flex-col-reverse lg:flex-row items-center justify-between py-12 gap-12">
+      <!-- Hero Details -->
+      <div class="flex-1 space-y-6 text-center lg:text-left reveal-element">
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary uppercase tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+          Available for Freelance & Full-time
+        </span>
+        <h2 class="text-xl md:text-2xl font-medium text-gray-400">Hi, I'm</h2>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
+          Adeleke Odunayo
+        </h1>
+        <h3 class="text-2xl sm:text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent py-1">
+          Full Stack Developer
+        </h3>
+        <p class="text-lg md:text-xl font-medium text-gray-300 min-h-[3rem]">
+          I specialize in <span id="typing-text" class="typing-caret text-white font-bold"></span>
+        </p>
+        <p class="text-gray-400 max-w-xl text-base md:text-lg leading-relaxed mx-auto lg:mx-0">
+          I'm a passionate Full Stack Developer who creates modern, fast, responsive websites and web applications that help businesses grow.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+          <a href="#projects" class="px-8 py-4 rounded-xl bg-primary text-white font-semibold shadow-lg shadow-primary/30 hover:bg-primary-hover hover:shadow-primary/50 hover:scale-[1.03] transition-all duration-300 text-center" id="hero-btn-projects">
+            View Projects
+          </a>
+          <a href="#contact" class="px-8 py-4 rounded-xl bg-transparent border border-gray-700 text-gray-300 font-semibold hover:border-primary hover:text-white hover:bg-primary/5 transition-all duration-300 text-center" id="hero-btn-contact">
+            Contact Me
+          </a>
+        </div>
+      </div>
+      
+      <!-- Hero Avatar Image -->
+      <div class="flex-1 flex justify-center items-center relative reveal-element reveal-delay-2">
+        <div class="hero-blob-bg"></div>
+        <div class="w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] md:w-[400px] md:h-[400px] hero-glow-frame">
+          <img src="assets/images/profile.png" alt="Adeleke Odunayo" class="w-full h-full object-cover rounded-full border-4 border-gray-950" id="hero-profile-pic">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STATISTICS SECTION -->
+    <section id="stats" class="py-16 reveal-element">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="glass-card p-6 flex flex-col justify-center items-center text-center">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xl mb-4 border border-primary/20">
+            <i class="fa-solid fa-code-fork"></i>
+          </div>
+          <span class="text-3xl sm:text-4xl font-bold font-sora text-white" id="stat-projects" data-target="3">0</span>
+          <span class="text-sm text-gray-400 mt-2">Projects Completed</span>
+        </div>
+        <div class="glass-card p-6 flex flex-col justify-center items-center text-center">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xl mb-4 border border-primary/20">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <span class="text-3xl sm:text-4xl font-bold font-sora text-white" id="stat-tech" data-target="10">0</span>
+          <span class="text-sm text-gray-400 mt-2">Technologies Learned</span>
+        </div>
+        <div class="glass-card p-6 flex flex-col justify-center items-center text-center">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xl mb-4 border border-primary/20">
+            <i class="fa-solid fa-code-compare"></i>
+          </div>
+          <span class="text-3xl sm:text-4xl font-bold font-sora text-white" id="stat-contrib" data-target="500">0</span>
+          <span class="text-sm text-gray-400 mt-2">GitHub Contributions</span>
+        </div>
+        <div class="glass-card p-6 flex flex-col justify-center items-center text-center">
+          <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xl mb-4 border border-primary/20">
+            <i class="fa-solid fa-face-smile"></i>
+          </div>
+          <span class="text-3xl sm:text-4xl font-bold font-sora text-white" id="stat-clients" data-target="15">0</span>
+          <span class="text-sm text-gray-400 mt-2">Happy Clients</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION -->
+    <section id="about" class="py-24 space-y-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto reveal-element">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="about-heading">About Me</h2>
+        <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
+        <p class="text-gray-400 text-base sm:text-lg">
+          Get to know more about my background, philosophy, and focus in software development.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- About Narrative -->
+        <div class="lg:col-span-7 space-y-6 text-gray-300 reveal-element">
+          <h3 class="text-2xl font-bold text-white">Who is Adeleke Odunayo?</h3>
+          <p class="text-base sm:text-lg leading-relaxed">
+            I'm Adeleke Odunayo, a passionate Full Stack Developer who enjoys transforming ideas into beautiful, functional, and user-friendly digital experiences. I focus on writing clean code and building responsive websites using modern technologies.
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-gray-400">
+            I believe that coding is not just about solving logical puzzles; it's also about craft, accessibility, and pixel-perfect aesthetics. Inspired by high-performance systems like Vercel and Linear, my goal is to deliver clean user flows and highly responsive applications.
+          </p>
+          <div class="pt-4 flex flex-wrap gap-4">
+            <div class="flex items-center gap-2 text-sm text-gray-400 bg-gray-900/50 border border-gray-800 px-4 py-2 rounded-xl">
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+              Fast Loader
+            </div>
+            <div class="flex items-center gap-2 text-sm text-gray-400 bg-gray-900/50 border border-gray-800 px-4 py-2 rounded-xl">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+              Clean Semantics
+            </div>
+            <div class="flex items-center gap-2 text-sm text-gray-400 bg-gray-900/50 border border-gray-800 px-4 py-2 rounded-xl">
+              <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+              SEO Optimized
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Info Cards -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 reveal-element reveal-delay-2">
+          <div class="glass-card p-6">
+            <h4 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code text-primary"></i> Development Focus
+            </h4>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Writing scalable APIs, styling clean grids, optimizing state systems, and developing fast full-stack applications.
+            </p>
+          </div>
+          <div class="glass-card p-6">
+            <h4 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-primary"></i> Growth Mindset
+            </h4>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Consistently researching engineering strategies, designing workflows, and staying updated with frontend advances.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS SECTION -->
+    <section id="skills" class="py-24 space-y-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto reveal-element">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="skills-heading">Skills & Stack</h2>
+        <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
+        <p class="text-gray-400 text-base sm:text-lg">
+          My primary technologies and development tools. Hover on cards to view details.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 reveal-element">
+        <!-- HTML5 -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-orange-500 text-4xl mb-4">
+            <i class="fa-brands fa-html5"></i>
+          </div>
+          <span class="font-bold text-white">HTML5</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="95%"></div>
+          </div>
+        </div>
+        <!-- CSS3 -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-blue-500 text-4xl mb-4">
+            <i class="fa-brands fa-css3-alt"></i>
+          </div>
+          <span class="font-bold text-white">CSS3</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="90%"></div>
+          </div>
+        </div>
+        <!-- JS -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-yellow-400 text-4xl mb-4">
+            <i class="fa-brands fa-js"></i>
+          </div>
+          <span class="font-bold text-white">JavaScript</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="88%"></div>
+          </div>
+        </div>
+        <!-- Tailwind CSS -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-cyan-400 text-4xl mb-4">
+            <!-- Tailwind SVG -->
+            <svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6.036c-2.667 0-4 1.333-4 4 0 2.667 1.333 4 4 4 2.667 0 4-1.333 4-4 0-2.667-1.333-4-4-4zm0 6.666c-1.333 0-2-.666-2-2 0-1.333.667-2 2-2s2 .667 2 2c0 1.334-.667 2-2 2zM18 10c0-2.667-1.333-4-4-4-2.667 0-4 1.333-4 4 0 2.667 1.333 4 4 4 2.667 0 4-1.333 4-4zm-4 2c-1.333 0-2-.667-2-2s.667-2 2-2 2 .667 2 2-.667 2-2 2z"/></svg>
+          </div>
+          <span class="font-bold text-white">Tailwind CSS</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="92%"></div>
+          </div>
+        </div>
+        <!-- Git -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-orange-600 text-4xl mb-4">
+            <i class="fa-brands fa-git-alt"></i>
+          </div>
+          <span class="font-bold text-white">Git</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="85%"></div>
+          </div>
+        </div>
+        <!-- GitHub -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-gray-300 text-4xl mb-4">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <span class="font-bold text-white">GitHub</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="88%"></div>
+          </div>
+        </div>
+        <!-- MongoDB -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-green-500 text-4xl mb-4">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <span class="font-bold text-white">MongoDB</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="78%"></div>
+          </div>
+        </div>
+        <!-- Node.js -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-green-600 text-4xl mb-4">
+            <i class="fa-brands fa-node-js"></i>
+          </div>
+          <span class="font-bold text-white">Node.js</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="82%"></div>
+          </div>
+        </div>
+        <!-- Django -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-green-900 dark:text-green-400 text-4xl mb-4 font-bold">
+            Dj
+          </div>
+          <span class="font-bold text-white">Django</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="75%"></div>
+          </div>
+        </div>
+        <!-- Add code skill placeholder to round out layout -->
+        <div class="glass-card skill-card p-6 flex flex-col items-center justify-between text-center min-h-[160px]">
+          <div class="text-primary text-4xl mb-4">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <span class="font-bold text-white">REST APIs</span>
+          <div class="skill-progress-bar mt-4">
+            <div class="skill-progress-fill" data-progress="86%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="py-24 space-y-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto reveal-element">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="projects-heading">Featured Projects</h2>
+        <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
+        <p class="text-gray-400 text-base sm:text-lg">
+          Explore my recent applications, built with clean structural layers, modern design systems, and direct deployments.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-element">
+        
+        <!-- Project 1: STACKBUCKS COFFEE -->
+        <article class="project-card flex flex-col h-full group" id="project-starbucks">
+          <div class="project-image-wrapper">
+            <div class="project-overlay group-hover:opacity-0 transition-opacity duration-500"></div>
+            <img src="assets/images/screenshot_starbucks.png" alt="STACKBUCKS COFFEE Ordering Platform" class="project-image">
+            <div class="project-card-interactive-glow"></div>
+            <!-- Click image opens Demo -->
+            <a href="https://odunay2212.github.io/STACKBUCKS-COFFEE/" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-10" aria-label="Open Stackbucks Coffee Live Demo"></a>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow bg-gray-950/60 dark:bg-gray-950/60">
+            <div class="space-y-3">
+              <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors">STACKBUCKS COFFEE</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                A modern coffee ordering website featuring an elegant landing page, product showcase, responsive navigation, and interactive user interface built with frontend technologies.
+              </p>
+            </div>
+            <div class="mt-6 space-y-4">
+              <!-- Tech stack badges -->
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-js text-yellow-400"></i> JS</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-github text-white"></i> Git</span>
+              </div>
+              <!-- Action buttons -->
+              <div class="flex items-center gap-3 pt-2 relative z-20">
+                <a href="https://odunay2212.github.io/STACKBUCKS-COFFEE/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-primary text-white font-semibold text-center hover:bg-primary-hover transition-colors text-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/odunay2212/STACKBUCKS-COFFEE" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl border border-gray-800 text-gray-400 hover:text-white hover:border-gray-600 transition-colors text-sm flex items-center justify-center gap-2" aria-label="Starbucks Coffee GitHub Repository">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Fleet Commander -->
+        <article class="project-card flex flex-col h-full group" id="project-fleet">
+          <div class="project-image-wrapper">
+            <div class="project-overlay group-hover:opacity-0 transition-opacity duration-500"></div>
+            <img src="assets/images/screenshot_fleet.png" alt="Fleet Commander Logistics Tracker" class="project-image">
+            <div class="project-card-interactive-glow"></div>
+            <a href="https://odunay2212.github.io/FLEET-COMMANDER/" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-10" aria-label="Open Fleet Commander Live Demo"></a>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow bg-gray-950/60 dark:bg-gray-950/60">
+            <div class="space-y-3">
+              <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors">Fleet Commander</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                A lightweight logistics fleet management application that allows users to register vehicles, monitor mileage, track operational status, and manage fleet records through an intuitive dashboard.
+              </p>
+            </div>
+            <div class="mt-6 space-y-4">
+              <!-- Tech stack badges -->
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-js text-yellow-400"></i> JS</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-github text-white"></i> Git</span>
+              </div>
+              <!-- Action buttons -->
+              <div class="flex items-center gap-3 pt-2 relative z-20">
+                <a href="https://odunay2212.github.io/FLEET-COMMANDER/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-primary text-white font-semibold text-center hover:bg-primary-hover transition-colors text-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/odunay2212/FLEET-COMMANDER" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl border border-gray-800 text-gray-400 hover:text-white hover:border-gray-600 transition-colors text-sm flex items-center justify-center gap-2" aria-label="Fleet Commander GitHub Repository">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: ODUN_AYO Fashion World -->
+        <article class="project-card flex flex-col h-full group" id="project-fashion">
+          <div class="project-image-wrapper">
+            <div class="project-overlay group-hover:opacity-0 transition-opacity duration-500"></div>
+            <img src="assets/images/screenshot_fashion.png" alt="ODUN_AYO Fashion World Brand Page" class="project-image">
+            <div class="project-card-interactive-glow"></div>
+            <a href="https://odunay2212.github.io/ODUN_AYO-Fashion-World/" target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-10" aria-label="Open ODUN AYO Fashion World Live Demo"></a>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow bg-gray-950/60 dark:bg-gray-950/60">
+            <div class="space-y-3">
+              <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors">ODUN_AYO Fashion World</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                A luxury fashion brand website showcasing haute couture collections with premium design, modern typography, responsive layouts, and elegant user experience built using Tailwind CSS.
+              </p>
+            </div>
+            <div class="mt-6 space-y-4">
+              <!-- Tech stack badges -->
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-js text-yellow-400"></i> JS</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 inline text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 6.036c-2.667 0-4 1.333-4 4 0 2.667 1.333 4 4 4 2.667 0 4-1.333 4-4 0-2.667-1.333-4-4-4zm0 6.666c-1.333 0-2-.666-2-2 0-1.333.667-2 2-2s2 .667 2 2c0 1.334-.667 2-2 2zM18 10c0-2.667-1.333-4-4-4-2.667 0-4 1.333-4 4 0 2.667 1.333 4 4 4 2.667 0 4-1.333 4-4zm-4 2c-1.333 0-2-.667-2-2s.667-2 2-2 2 .667 2 2-.667 2-2 2z"/></svg> Tailwind</span>
+                <span class="px-2.5 py-1 rounded-full bg-gray-900 border border-gray-800 text-gray-300 flex items-center gap-1.5"><i class="fa-brands fa-github text-white"></i> Git</span>
+              </div>
+              <!-- Action buttons -->
+              <div class="flex items-center gap-3 pt-2 relative z-20">
+                <a href="https://odunay2212.github.io/ODUN_AYO-Fashion-World/" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-primary text-white font-semibold text-center hover:bg-primary-hover transition-colors text-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/odunay2212/ODUN_AYO-Fashion-World" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl border border-gray-800 text-gray-400 hover:text-white hover:border-gray-600 transition-colors text-sm flex items-center justify-center gap-2" aria-label="ODUN AYO Fashion World GitHub Repository">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 6. SERVICES SECTION -->
+    <section id="services" class="py-24 space-y-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto reveal-element">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="services-heading">Services Offered</h2>
+        <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
+        <p class="text-gray-400 text-base sm:text-lg">
+          I provide professional coding and design services aimed at accelerating user acquisition and digital footprint growth.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal-element">
+        
+        <!-- Business Websites -->
+        <div class="glass-card p-6 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Business Websites</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Highly responsive corporate platforms built to showcase details, support client interactions, and elevate brand perception online.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- Landing Pages -->
+        <div class="glass-card p-6 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Landing Pages</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              High-converting marketing landers that load instantly, display clear call-to-actions, and maximize lead capture.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- Restaurant Websites -->
+        <div class="glass-card p-6 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Restaurant Websites</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Interactive menu layouts, delivery link mappings, and reservation support frames tailored for dining and kitchen hubs.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- Fashion Websites -->
+        <div class="glass-card p-6 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-shirt"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Fashion Websites</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Visual lookbooks and custom styling displays engineered with premium imagery, sleek catalogs, and high-fashion layouts.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- Portfolio Websites -->
+        <div class="glass-card p-6 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-address-card"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Portfolio Websites</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Custom individual showcase pages with micro-animations, theme togglers, and rich graphics optimized for recruiters.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- Website Redesign -->
+        <div class="glass-card p-6 flex flex-col justify-between group">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Website Redesign</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Overhaul older designs to use premium components, responsive grids, and modern layout aesthetics like glassmorphism.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- E-commerce Websites -->
+        <div class="glass-card p-6 flex flex-col justify-between group md:col-span-2 lg:col-span-3 lg:max-w-md lg:mx-auto w-full">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary text-xl border border-primary/20 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">E-commerce Websites</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Digital shopping platforms featuring clean product details, responsive carts, and robust billing interfaces.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center text-sm font-semibold text-primary group-hover:text-accent transition-colors gap-2">
+            Let's build <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="py-24 space-y-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto reveal-element">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" id="contact-heading">Get In Touch</h2>
+        <div class="w-16 h-1 bg-primary mx-auto rounded-full"></div>
+        <p class="text-gray-400 text-base sm:text-lg">
+          Interested in working together or just want to say hi? Drop a message below or reach out via socials.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Contact Info Channels -->
+        <div class="lg:col-span-5 space-y-6 reveal-element">
+          <h3 class="text-2xl font-bold text-white mb-6">Contact Information</h3>
+          
+          <div class="space-y-4">
+            <!-- Email -->
+            <a href="mailto:adelekearafatodunayo@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-gray-950/40 border border-gray-900 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 group">
+              <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-lg border border-primary/15 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-gray-500 font-semibold uppercase tracking-wider">Email Me</span>
+                <span class="text-sm sm:text-base text-gray-300 font-medium break-all">adelekearafatodunayo@gmail.com</span>
+              </div>
+            </a>
+            
+            <!-- Phone -->
+            <a href="tel:09165454646" class="flex items-center gap-4 p-4 rounded-xl bg-gray-950/40 border border-gray-900 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 group">
+              <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-lg border border-primary/15 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-gray-500 font-semibold uppercase tracking-wider">Call Me</span>
+                <span class="text-sm sm:text-base text-gray-300 font-medium">09165454646</span>
+              </div>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/2349165454646" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-gray-950/40 border border-gray-900 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 group">
+              <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center text-green-500 text-lg border border-green-500/20 group-hover:scale-105 transition-transform">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-gray-500 font-semibold uppercase tracking-wider">WhatsApp</span>
+                <span class="text-sm sm:text-base text-gray-300 font-medium">+234 916 545 4646</span>
+              </div>
+            </a>
+            
+            <!-- Social Accounts Grid -->
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <a href="https://github.com/ODUNAY2212" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-gray-950/40 border border-gray-900 hover:border-primary/40 hover:bg-primary/5 transition-all text-center group" aria-label="Adeleke's GitHub Profile">
+                <i class="fa-brands fa-github text-2xl text-gray-400 group-hover:text-white transition-colors mb-1.5"></i>
+                <span class="text-[10px] text-gray-500 font-semibold uppercase">GitHub</span>
+              </a>
+              <a href="https://www.tiktok.com/@odun.ayo453" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-gray-950/40 border border-gray-900 hover:border-primary/40 hover:bg-primary/5 transition-all text-center group" aria-label="Adeleke's TikTok Profile">
+                <i class="fa-brands fa-tiktok text-2xl text-gray-400 group-hover:text-rose-500 transition-colors mb-1.5"></i>
+                <span class="text-[10px] text-gray-500 font-semibold uppercase">TikTok</span>
+              </a>
+              <a href="https://facebook.com/odunayo.adeleke" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-gray-950/40 border border-gray-900 hover:border-primary/40 hover:bg-primary/5 transition-all text-center group" aria-label="Adeleke's Facebook Profile">
+                <i class="fa-brands fa-facebook text-2xl text-gray-400 group-hover:text-blue-500 transition-colors mb-1.5"></i>
+                <span class="text-[10px] text-gray-500 font-semibold uppercase">Facebook</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Wrapper -->
+        <div class="lg:col-span-7 glass-card p-6 md:p-8 reveal-element reveal-delay-2">
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col space-y-2">
+                <label for="form-name" class="text-sm text-gray-400 font-medium">Name</label>
+                <input type="text" id="form-name" required class="form-input px-4 py-3 text-sm" placeholder="Your Name">
+              </div>
+              <div class="flex flex-col space-y-2">
+                <label for="form-email" class="text-sm text-gray-400 font-medium">Email</label>
+                <input type="email" id="form-email" required class="form-input px-4 py-3 text-sm" placeholder="your@email.com">
+              </div>
+            </div>
+            
+            <div class="flex flex-col space-y-2">
+              <label for="form-subject" class="text-sm text-gray-400 font-medium">Subject</label>
+              <input type="text" id="form-subject" required class="form-input px-4 py-3 text-sm" placeholder="How can I help you?">
+            </div>
+            
+            <div class="flex flex-col space-y-2">
+              <label for="form-message" class="text-sm text-gray-400 font-medium">Message</label>
+              <textarea id="form-message" rows="5" required class="form-input px-4 py-3 text-sm resize-none" placeholder="Your Message..."></textarea>
+            </div>
+            
+            <button type="submit" id="form-submit-btn" class="w-full py-4 rounded-xl bg-primary text-white font-bold hover:bg-primary-hover shadow-lg shadow-primary/20 hover:shadow-primary/45 hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2">
+              <span id="submit-btn-text">Send Message</span>
+              <i class="fa-solid fa-paper-plane text-sm" id="submit-btn-icon"></i>
+            </button>
+            
+            <!-- Success/Feedback Message container -->
+            <div id="form-feedback" class="hidden text-sm font-semibold text-center p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-500">
+              Message sent successfully! I'll get back to you shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="border-t border-gray-900 mt-16 py-12 bg-gray-950/40 text-center space-y-6">
+    <div class="flex justify-center items-center gap-6">
+      <a href="https://github.com/ODUNAY2212" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-white transition-colors" aria-label="GitHub Profile Link"><i class="fa-brands fa-github text-xl"></i></a>
+      <a href="https://www.tiktok.com/@odun.ayo453" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-rose-500 transition-colors" aria-label="TikTok Profile Link"><i class="fa-brands fa-tiktok text-xl"></i></a>
+      <a href="https://facebook.com/odunayo.adeleke" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-blue-500 transition-colors" aria-label="Facebook Profile Link"><i class="fa-brands fa-facebook text-xl"></i></a>
+      <a href="mailto:adelekearafatodunayo@gmail.com" class="text-gray-500 hover:text-primary transition-colors" aria-label="Mail Contact Link"><i class="fa-solid fa-envelope text-xl"></i></a>
+    </div>
+    <p class="text-sm text-gray-500">
+      Designed & Developed by Adeleke Odunayo &copy; 2026
+    </p>
+  </footer>
+
+  <!-- Floating Back to Top -->
+  <a href="#home" id="back-to-top" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up text-lg"></i>
+  </a>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>

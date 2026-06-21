@@ -1,0 +1,612 @@
+/*
+  Adeleke Odunayo - Premium Portfolio Website Stylesheet
+  Inspired by Vercel, Linear, and modern SaaS designs
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* --- Theme Variables --- */
+:root {
+  /* Dark Mode (Default) */
+  --bg-color: #080510;
+  --bg-grid: rgba(124, 58, 237, 0.04);
+  --bg-grid-glow: radial-gradient(circle 800px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(124, 58, 237, 0.08), transparent 80%);
+  --card-bg: rgba(15, 10, 28, 0.45);
+  --card-bg-hover: rgba(20, 12, 38, 0.6);
+  --card-border: rgba(124, 58, 237, 0.12);
+  --card-border-hover: rgba(124, 58, 237, 0.3);
+  --card-glow: rgba(124, 58, 237, 0.15);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --primary-color: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-glow-color: rgba(124, 58, 237, 0.4);
+  --navbar-bg: rgba(8, 5, 16, 0.75);
+  --navbar-border: rgba(124, 58, 237, 0.08);
+  --scrollbar-bg: #0c0818;
+  --scrollbar-thumb: rgba(124, 58, 237, 0.3);
+  --scrollbar-thumb-hover: rgba(124, 58, 237, 0.5);
+  --glow-blob-1: rgba(124, 58, 237, 0.18);
+  --glow-blob-2: rgba(139, 92, 246, 0.12);
+  --accent-color: #a78bfa;
+}
+
+:root.light-mode {
+  /* Light Mode Switch */
+  --bg-color: #f9f8fc;
+  --bg-grid: rgba(124, 58, 237, 0.03);
+  --bg-grid-glow: radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(124, 58, 237, 0.05), transparent 80%);
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --card-bg-hover: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(124, 58, 237, 0.15);
+  --card-border-hover: rgba(124, 58, 237, 0.4);
+  --card-glow: rgba(124, 58, 237, 0.08);
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --primary-color: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-glow-color: rgba(124, 58, 237, 0.2);
+  --navbar-bg: rgba(249, 248, 252, 0.8);
+  --navbar-border: rgba(124, 58, 237, 0.1);
+  --scrollbar-bg: #f3f4f6;
+  --scrollbar-thumb: rgba(124, 58, 237, 0.25);
+  --scrollbar-thumb-hover: rgba(124, 58, 237, 0.45);
+  --glow-blob-1: rgba(124, 58, 237, 0.08);
+  --glow-blob-2: rgba(139, 92, 246, 0.05);
+  --accent-color: #6d28d9;
+}
+
+/* --- Base Reset & Defaults --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important; /* Enable custom cursor */
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+}
+
+/* --- Grid & Glowing Backgrounds --- */
+.bg-grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.bg-mouse-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -9;
+  pointer-events: none;
+  background: var(--bg-grid-glow);
+  transition: background 0.1s ease;
+}
+
+/* Background Animated Gradient Blobs */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -8;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.glow-blob-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--glow-blob-1);
+  top: -10%;
+  right: -5%;
+  animation: blob-float 25s infinite alternate ease-in-out;
+}
+
+.glow-blob-2 {
+  width: 600px;
+  height: 600px;
+  background: var(--glow-blob-2);
+  bottom: 10%;
+  left: -10%;
+  animation: blob-float 30s infinite alternate-reverse ease-in-out;
+}
+
+.glow-blob-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--glow-blob-1);
+  top: 45%;
+  right: 15%;
+  animation: blob-float 20s infinite alternate ease-in-out;
+}
+
+.light-mode .glow-blob {
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+
+/* --- Loading Screen --- */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-color);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+}
+
+#preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-ring {
+  width: 70px;
+  height: 70px;
+  border: 3px solid transparent;
+  border-top-color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+  position: relative;
+}
+
+.loader-ring::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 3px solid transparent;
+  border-left-color: var(--accent-color);
+  border-right-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin-reverse 1s linear infinite;
+}
+
+.loader-text {
+  margin-top: 24px;
+  font-family: 'Sora', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-transform: uppercase;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* --- Custom Cursor --- */
+.cursor-outline {
+  width: 10px;
+  height: 10px;
+  background-color: var(--primary-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 10000;
+  pointer-events: none;
+  transition: transform 0.05s ease-out, background-color 0.3s ease;
+  box-shadow: 0 0 10px var(--primary-glow-color);
+}
+
+.cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--primary-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+  transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease;
+}
+
+.cursor-hover .cursor-outline {
+  transform: translate(-50%, -50%) scale(1.8);
+  background-color: var(--accent-color);
+}
+
+.cursor-hover .cursor-follower {
+  transform: translate(-50%, -50%) scale(1.5);
+  border-color: var(--accent-color);
+  background-color: rgba(167, 139, 250, 0.05);
+}
+
+@media (max-width: 1024px) {
+  * {
+    cursor: auto !important;
+  }
+  .cursor-outline, .cursor-follower {
+    display: none;
+  }
+}
+
+/* --- Navigation & Glassmorphism Header --- */
+header {
+  background-color: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--navbar-border);
+  transition: background-color 0.5s ease, border-bottom-color 0.5s ease;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--primary-color);
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* --- Glassmorphism Card System --- */
+.glass-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  background-color: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px 0 rgba(124, 58, 237, 0.08), 0 0 25px 0 var(--card-glow);
+}
+
+/* Card Mouse Glow-follow Reflection */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--card-mouse-x, 0) var(--card-mouse-y, 0), rgba(255, 255, 255, 0.06), transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.light-mode .glass-card::before {
+  background: radial-gradient(600px circle at var(--card-mouse-x, 0) var(--card-mouse-y, 0), rgba(124, 58, 237, 0.03), transparent 40%);
+}
+
+/* --- Hero Section Elements --- */
+.hero-glow-frame {
+  position: relative;
+  border-radius: 50%;
+  padding: 8px;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color), transparent);
+  box-shadow: 0 0 35px var(--primary-glow-color);
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-glow-frame::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0.65;
+  animation: spin 10s linear infinite;
+}
+
+/* Animated Blurred Purple Gradient Blobs Behind Image */
+.hero-blob-bg {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: -2;
+  top: -5%;
+  left: -5%;
+  animation: pulse-slow 8s infinite ease-in-out;
+}
+
+/* Typing Text Caret Animation */
+.typing-caret::after {
+  content: '|';
+  margin-left: 2px;
+  color: var(--primary-color);
+  font-weight: 400;
+  animation: blink 0.8s infinite;
+}
+
+/* --- Project Cards Custom Styles --- */
+.project-card {
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--card-border-hover);
+  box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15), 0 0 30px var(--card-glow);
+}
+
+.project-image-wrapper {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.08);
+}
+
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(8, 5, 16, 0.9) 20%, rgba(8, 5, 16, 0.4) 60%, rgba(8, 5, 16, 0.1) 100%);
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+.light-mode .project-overlay {
+  background: linear-gradient(to top, rgba(249, 248, 252, 0.95) 20%, rgba(249, 248, 252, 0.45) 60%, rgba(249, 248, 252, 0.15) 100%);
+}
+
+.project-content-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem;
+  z-index: 3;
+}
+
+.project-card-interactive-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(300px circle at var(--card-mouse-x, 0) var(--card-mouse-y, 0), rgba(124, 58, 237, 0.1), transparent 50%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* --- Scroll Reveal System --- */
+.reveal-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-element.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* --- Interactive Skills Cards --- */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-color);
+  box-shadow: 0 8px 20px var(--primary-glow-color);
+}
+
+.skill-progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(124, 58, 237, 0.15);
+  overflow: hidden;
+  width: 100%;
+}
+
+.skill-progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+  width: 0; /* Animated via JS */
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Form Fields Premium Glassmorphism --- */
+.form-input {
+  background-color: rgba(15, 10, 28, 0.35);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  border-radius: 12px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.light-mode .form-input {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-color: var(--card-border);
+}
+
+.form-input:focus {
+  outline: none;
+  background-color: rgba(15, 10, 28, 0.5);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-glow-color);
+}
+
+.light-mode .form-input:focus {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+/* --- Floating Back to Top Button --- */
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  border: 1px solid var(--card-border);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.4s, visibility 0.4s, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s;
+}
+
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* --- Animations & Keyframes --- */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes blob-float {
+  0% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(60px, -80px) scale(1.15) rotate(120deg);
+  }
+  66% {
+    transform: translate(-50px, 40px) scale(0.9) rotate(240deg);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1) rotate(360deg);
+  }
+}
